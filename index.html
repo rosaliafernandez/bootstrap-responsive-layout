@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Design con Bootstrap</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Estilos personalizados -->
+  <style>
+    .navbar-brand {
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .carousel-item p {
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+    .card {
+      margin-bottom: 1rem;
+      border: 1px solid #dee2e6;
+      border-radius: 0.375rem;
+    }
+    .sidebar {
+      background-color: #f8f9fa;
+      padding: 1rem;
+      border-right: 1px solid #dee2e6;
+    }
+    .options-panel {
+      background-color: #fff;
+      border: 2px solid #dc3545;
+      border-radius: 0.375rem;
+      padding: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .options-panel .list-group-item {
+      border: 1px solid #dee2e6;
+      border-radius: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+    @media (max-width: 767.98px) {
+      .sidebar {
+        border-right: none;
+        border-top: 1px solid #dee2e6;
+        margin-top: 1rem;
+      }
+      .navbar-nav {
+        flex-direction: column;
+      }
+      .options-panel {
+        margin-top: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">LOREM IPSUM</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <!-- Campo de búsqueda: visible solo en MD/SM (dentro del menú) -->
+        <form class="d-flex d-lg-none w-100 mb-2">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        </form>
+
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="#">Dolor</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Sit</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Amet</a>
+          </li>
+          <li class="nav-item d-lg-none">
+            <!-- Botón Opciones -->
+            <button class="btn btn-dark w-100 text-start mt-2"
+                    type="button" 
+                    data-bs-toggle="collapse" 
+                    data-bs-target="#optionsPanel" 
+                    aria-expanded="false" 
+                    aria-controls="optionsPanel">
+              Opciones
+            </button>
+          </li>
+        </ul>
+
+        <!-- Campo de búsqueda: solo en LG (a la derecha) -->
+        <form class="d-none d-lg-flex">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Panel de Opciones (solo visible en SM/MD) -->
+  <div class="container-fluid d-lg-none">
+    <div class="collapse" id="optionsPanel">
+      <div class="options-panel">
+        <div class="list-group">
+          <a href="#" class="list-group-item list-group-item-action">Opción 1</a>
+          <a href="#" class="list-group-item list-group-item-action">Opción 2</a>
+          <a href="#" class="list-group-item list-group-item-action">Opción 3</a>
+          <a href="#" class="list-group-item list-group-item-action">Opción 4</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <div class="container-fluid mt-3">
+    <div class="row">
+
+      <!-- Sidebar (solo visible en LG y MD) -->
+      <div class="col-lg-2 col-md-3 d-none d-md-block sidebar">
+        <div class="accordion" id="optionsAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                Opciones
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#optionsAccordion">
+              <div class="accordion-body">
+                <div class="list-group">
+                  <a href="#" class="list-group-item list-group-item-action">Opción 1</a>
+                  <a href="#" class="list-group-item list-group-item-action">Opción 2</a>
+                  <a href="#" class="list-group-item list-group-item-action">Opción 3</a>
+                  <a href="#" class="list-group-item list-group-item-action">Opción 4</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-lg-10 col-md-9 col-sm-12">
+        
+        <!-- Carousel (solo en LG) -->
+        <div id="textCarousel" class="carousel slide d-none d-lg-block" data-bs-ride="carousel" data-bs-interval="2000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <p class="text-center fs-4 fw-bold">...vestibulum mollis, tortor ac congue commodo</p>
+            </div>
+            <div class="carousel-item">
+              <p class="text-center fs-4 fw-bold">...quis vulputate dolor augue ut mauris</p>
+            </div>
+            <div class="carousel-item">
+              <p class="text-center fs-4 fw-bold">...in mi velit, fringilla sed velit vel</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid de tarjetas -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 mt-3">
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum mollis, tortor ac congue commodo, nisi neque bibendum elit, quis vulputate dolor augue ut mauris. tincidunt.
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                Phasellus eleifend semper tempor. Quisque mi lorem, laoreet eu urna sit amet, tempor volutpat est. Vestibulum lobortis nulla vel odio laoreet, iaculis rhoncus neque porttitor.
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                Fusce vitae enim et tellus lacinia condimentum eu at massa. Nullam laoreet, elit quis hendrerit maximus, ante sem congue lorem, at vestibulum felis mauris et arcu.
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                Mauris mattis porttitor erat, in pharetra risus fringilla lobortis. Vestibulum et ante commodo, imperdiet neque ac, tempus felis. Nullam sed pharetra purus. Donec sit amet ultricies nisi.
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                In mi velit, fringilla sed velit vel, ornare varius dui. Nunc viverra diam sit amet mollis posuere. Nullam semper odio in consectetur ornare.
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                Proin suscipit orci mi, ut hendrerit mi molestie nec. Donec efficitur risus erat, eu auctor massa molestie vitae.
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec lectus ligula, ultricies ut est nec, varius dignissim nulla.
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                In aliquet fringilla libero, quis dapibus massa tincidunt a. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Script de Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script para activar el carrousel manualmente -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const carousel = new bootstrap.Carousel(document.getElementById('textCarousel'), {
+        interval: 2000,
+        wrap: true
+      });
+    });
+  </script>
+
+</body>
+</html>
